@@ -131,7 +131,7 @@ export default function Home() {
         <section id="kontak" className="contact" aria-labelledby="h-kontak">
           <Prompt>./kontak.sh</Prompt>
           <h2 id="h-kontak" className="reveal">Kontak</h2>
-          <p className="contact-lead reveal">Ada proyek atau lowongan yang cocok? Kirim email, ceritakan singkat kebutuhannya.</p>
+          <p className="contact-lead reveal">Ada proyek atau lowongan yang cocok? Kirim email atau WhatsApp, ceritakan singkat kebutuhannya.</p>
           <dl className="contact-list reveal">
             {c.contact.map((x) => (
               <div key={x.label}>

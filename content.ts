@@ -1,7 +1,7 @@
 /*
-  Semua isi portfolio ada di file ini. Ganti setiap teks di dalam [ ... ] dengan data asli.
-  Teks bertanda [ ... ] otomatis tampil bergaris putus-putus sebagai placeholder.
-  Setelah semua terisi, ubah `draft` menjadi false untuk menghapus catatan draf.
+  Semua isi portfolio ada di file ini.
+  Teks di dalam [ ... ] otomatis tampil bergaris putus-putus sebagai placeholder.
+  Selama `draft` bernilai true, situs menampilkan catatan draf.
 */
 
 export type Project = {
@@ -35,111 +35,240 @@ export type Job = {
   summary?: string;
 };
 
-// Template cerita untuk setiap proyek. Ganti per proyek dengan cerita aslinya.
-function storyTemplate(): Pick<Project, "lead" | "meta" | "story" | "stack"> {
-  return {
-    lead: "[Dua kalimat ringkasan: apa ini, untuk siapa, dan hasil utamanya.]",
-    meta: [
-      { label: "Tahun", value: "[Tahun]" },
-      { label: "Peran", value: "[mis. Full-stack, solo]" },
-      { label: "Tim", value: "[mis. 3 orang]" },
-      { label: "Status", value: "[mis. dipakai di produksi]" },
-    ],
-    story: {
-      problem: [
-        "[Ceritakan kondisi sebelum proyek ini ada. Siapa yang kesulitan, apa yang mereka lakukan selama ini, dan kenapa itu jadi masalah.]",
-      ],
-      built: [
-        "[Jelaskan solusinya dengan bahasa sederhana: fitur utama dan alur yang dipakai pengguna.]",
-        "[Satu keputusan teknis yang paling penting dan alasannya, mis. kenapa memilih mode offline atau arsitektur tertentu.]",
-      ],
-      role: ["[Bagian mana yang kamu kerjakan sendiri, dengan siapa kamu bekerja, dan tanggung jawabmu.]"],
-      challenge: ["[Satu masalah sulit yang kamu temui saat membangun, dan bagaimana kamu menyelesaikannya.]"],
-      result: [
-        "[Apa yang berubah setelah proyek ini dipakai. Pakai angka hanya jika memang ada datanya.]",
-        "[Apa yang kamu pelajari, atau apa yang akan kamu lakukan berbeda kalau mengulang.]",
-      ],
-    },
-    stack: [
-      { name: "[Teknologi 1]", why: "[Dipakai untuk apa, dan kenapa dipilih.]" },
-      { name: "[Teknologi 2]", why: "[Dipakai untuk apa, dan kenapa dipilih.]" },
-      { name: "[Teknologi 3]", why: "[Dipakai untuk apa, dan kenapa dipilih.]" },
-    ],
-  };
-}
-
 export const content = {
-  draft: true,
+  draft: false,
 
-  // TODO: ganti dengan domain asli. Dipakai untuk canonical URL, sitemap, dan Open Graph.
-  siteUrl: "https://namakamu.dev",
+  // Dipakai untuk canonical URL, sitemap, dan Open Graph.
+  siteUrl: "https://www.dafrinmaulana.web.id",
 
-  name: "[Nama Kamu]",
-  handle: "[nama-kamu]",
-  role: "Full-Stack Developer",
-  tagline: "[Satu kalimat: apa yang kamu bangun dan untuk siapa.]",
+  name: "Fahmi Dafrin Maulana",
+  handle: "dafrinmaulana",
+  role: "Backend Developer",
+  tagline:
+    "Saya merancang backend Laravel yang siap tumbuh, dari sistem gym multi-cabang sampai absensi otomatis lewat face recognition di gerbang masuk.",
   description:
-    "[Satu kalimat tentang kamu: peran, keahlian utama, dan kota. Maksimal 155 karakter.]",
+    "Fahmi Dafrin Maulana, Backend Developer Laravel dari Bondowoso. 3+ tahun membangun REST API, sistem multi-cabang, dan integrasi perangkat yang siap tumbuh.",
 
   about: [
-    "[Paragraf 1: latar belakangmu, sejak kapan menekuni pemrograman, dan jenis masalah yang paling kamu suka selesaikan.]",
-    "[Paragraf 2: cara kamu bekerja atau hal di luar pekerjaan yang relevan, misalnya open source, menulis, atau komunitas.]",
+    "Saya backend developer dari Bondowoso, Jawa Timur, dengan pengalaman lebih dari 3 tahun di ekosistem Laravel. Saya mulai pada 2019 dengan Laravel dan CodeIgniter 3, dan sekarang lebih banyak mengerjakan aplikasi operasional bisnis: manajemen gym, tracking kendaraan, dan konfigurasi tarif parkir.",
+    "Fokus saya ada di arsitektur dan skalabilitas aplikasi. Saya memisahkan business logic dengan rapi, merancang database yang tahan terhadap aturan bisnis yang berubah, dan menjalankan semuanya di Docker supaya development dan production berperilaku sama. Proyek terakhir saya adalah rebuild Gym Management System yang melayani banyak cabang dalam satu sistem dan terhubung langsung ke perangkat absensi.",
+    "Saya lulusan Sarjana Terapan Ilmu Komputer Politeknik Negeri Jember dan pernah menjadi finalis hackathon nasional di Politeknik Negeri Malang dari 1500+ peserta. Saat ini saya terbuka untuk proyek freelance maupun posisi full-time.",
   ],
   facts: [
-    { label: "Lokasi", value: "[Kota], Indonesia" },
-    { label: "Fokus", value: "[mis. aplikasi web, API]" },
-    { label: "Status", value: "[mis. terbuka untuk proyek freelance]" },
+    { label: "Lokasi", value: "Bondowoso, Jawa Timur" },
+    { label: "Fokus", value: "Arsitektur dan skalabilitas aplikasi" },
+    { label: "Pengalaman", value: "3+ tahun, Laravel" },
+    { label: "Status", value: "Terbuka untuk proyek dan kerja" },
   ],
-  city: "[Kota]",
+  city: "Bondowoso",
 
   stack: [
-    { label: "Bahasa", value: "[TypeScript, Go, Python, ...]" },
-    { label: "Frontend", value: "[React, Next.js, ...]" },
-    { label: "Backend", value: "[Node.js, FastAPI, ...]" },
-    { label: "Database", value: "[PostgreSQL, Redis, ...]" },
-    { label: "Tools", value: "[Docker, GitHub Actions, ...]" },
+    { label: "Bahasa", value: "PHP, JavaScript, SQL" },
+    { label: "Backend", value: "Laravel, CodeIgniter, Inertia.js, REST API, Authentication & Authorization" },
+    { label: "Frontend", value: "React.js, Vue.js, HTML, CSS, Tailwind CSS, Bootstrap" },
+    { label: "Database", value: "MySQL, MariaDB, PostgreSQL" },
+    { label: "Storage", value: "MinIO (S3 compatible storage)" },
+    { label: "DevOps", value: "Docker, Jenkins, GitHub Actions, CI/CD, Linux" },
+    { label: "Version control", value: "Git, GitHub, GitLab" },
+    { label: "Testing", value: "Laravel Dusk (E2E), k6 (stress test)" },
+    { label: "Integrasi", value: "Payment gateway, face recognition device, attendance gate, API pihak ketiga" },
+    { label: "Lainnya", value: "Clean architecture, multi-branch system, SEO analytics" },
   ],
 
-  // Proyek pertama tampil paling besar: taruh karya terbaikmu di urutan pertama.
+  // Proyek pertama tampil paling besar.
   projects: [
     {
-      slug: "proyek-1",
-      name: "[Proyek terbaikmu]",
-      summary: "[Dua kalimat: masalah apa yang diselesaikan, untuk siapa, dan peranmu di proyek ini.]",
-      tech: ["[Teknologi 1]", "[Teknologi 2]", "[Teknologi 3]"],
-      ...storyTemplate(),
+      slug: "gym-management-system",
+      name: "Gym Management System (Rebuild)",
+      summary:
+        "Rebuild sistem gym agar membership, kelas, reservasi ruangan, dan pembayaran untuk banyak cabang berjalan dari satu aplikasi. Kehadiran member tercatat otomatis lewat face recognition device dan attendance gate.",
+      lead:
+        "Rebuild Gym Management System yang menyatukan membership, kelas, pembayaran, dan absensi banyak cabang dalam satu sistem. Saya mengerjakan backend-nya, termasuk integrasi face recognition device dan attendance gate.",
+      tech: ["Laravel", "Inertia.js", "React.js", "MySQL", "MinIO", "Docker"],
+      meta: [
+        { label: "Konteks", value: "Proyek freelance" },
+        { label: "Peran", value: "Backend developer" },
+        { label: "Tim", value: "Tim kecil" },
+        { label: "Fokus", value: "Multi-cabang, integrasi perangkat" },
+      ],
+      story: {
+        problem: [
+          "Aplikasi gym versi lama sulit dirawat dan sulit ditambah fitur baru. Sementara itu kebutuhan operasionalnya terus bertambah: lebih dari satu cabang, pembayaran membership dan kelas, serta pencatatan kehadiran member dan staf.",
+        ],
+        built: [
+          "Saya membangun ulang sistemnya dengan Laravel, Inertia.js, dan React. Modulnya mencakup Membership Management, Class Management, Room Reservation, Attendance Tracking, dan Shift Attendance untuk staf, semuanya dikelola terpusat.",
+          "Keputusan teknis terpenting adalah Multi-Branch Management. Semua cabang dikelola dari satu sistem dan satu basis kode, sehingga fitur baru langsung tersedia di setiap cabang. File aplikasi disimpan terpusat di MinIO (S3 compatible), dan seluruh environment berjalan di Docker.",
+        ],
+        role: [
+          "Saya bekerja sebagai backend developer freelance dalam tim kecil. Tanggung jawab saya meliputi struktur backend, REST API, payment integration, integrasi perangkat absensi, serta refactoring aplikasi.",
+        ],
+        challenge: [
+          "Bagian yang paling menuntut adalah menghubungkan aplikasi web dengan perangkat fisik. Data dari face recognition device dan attendance gate harus masuk ke sistem secara otomatis dan tercatat sebagai kehadiran member yang tepat.",
+        ],
+        result: [
+          "Operasional gym, mulai dari membership, kelas, reservasi ruangan, pembayaran, sampai absensi member dan staf, sekarang berjalan dari satu sistem terpusat untuk semua cabang.",
+          "Struktur aplikasi saya refactor dan optimasi supaya lebih stabil dan modul baru bisa ditambahkan tanpa membongkar modul yang sudah ada.",
+        ],
+      },
+      stack: [
+        { name: "Laravel + Inertia.js", why: "Backend dan routing dalam satu basis kode, tanpa perlu memelihara API terpisah untuk halaman admin." },
+        { name: "React.js", why: "Antarmuka untuk dashboard dan modul operasional gym." },
+        { name: "MySQL", why: "Menyimpan data member, kelas, transaksi, dan kehadiran untuk semua cabang." },
+        { name: "MinIO (S3 compatible)", why: "Penyimpanan file terpusat yang bisa dipindah ke layanan S3 lain tanpa mengubah kode." },
+        { name: "Docker", why: "Environment development dan production yang konsisten." },
+      ],
     },
-    { slug: "proyek-2", name: "[Proyek kedua]", summary: "[Satu kalimat deskripsi.]", tech: ["[Teknologi]"], ...storyTemplate() },
-    { slug: "proyek-3", name: "[Proyek ketiga]", summary: "[Satu kalimat deskripsi.]", tech: ["[Teknologi]"], ...storyTemplate() },
-    { slug: "proyek-4", name: "[Proyek keempat]", summary: "[Satu kalimat deskripsi.]", tech: ["[Teknologi]"], ...storyTemplate() },
+    {
+      slug: "vehicle-tracking-system",
+      name: "Vehicle Tracking System",
+      summary:
+        "Aplikasi web untuk memantau dan mengelola data kendaraan secara real-time, lengkap dengan dashboard monitoring dan hak akses berdasarkan peran.",
+      lead:
+        "Aplikasi tracking kendaraan berbasis web untuk memantau data kendaraan secara real-time. Saya membangun REST API, autentikasi berbasis peran, dan integrasi dengan API eksternal.",
+      tech: ["Laravel", "Inertia.js", "React.js", "MariaDB", "REST API", "Docker"],
+      meta: [
+        { label: "Peran", value: "Backend developer" },
+        { label: "Tipe", value: "Aplikasi web" },
+        { label: "Fokus", value: "REST API, monitoring real-time" },
+      ],
+      story: {
+        problem: [
+          "Pengelola perlu memantau data kendaraan secara real-time dari satu dashboard dan bertukar data dengan sistem lain. Setiap pengguna juga butuh hak akses yang berbeda sesuai perannya.",
+        ],
+        built: [
+          "Aplikasi web dengan dashboard monitoring untuk melihat dan mengelola data kendaraan secara real-time.",
+          "Di belakangnya ada RESTful API yang menjadi pintu masuk data kendaraan, baik untuk dashboard maupun untuk pertukaran data dengan sistem eksternal.",
+        ],
+        role: [
+          "Saya mengerjakan sisi backend: merancang REST API, menerapkan Authentication & Authorization berbasis peran, mengintegrasikan API eksternal, dan menyiapkan Docker untuk development dan deployment.",
+        ],
+        challenge: [
+          "Tantangannya ada di pertukaran data antar sistem. Data dari API eksternal harus diolah ke bentuk yang sama dengan data internal supaya dashboard menampilkan informasi yang konsisten.",
+        ],
+        result: [
+          "Data kendaraan bisa dipantau dari satu dashboard, dengan akses yang dibatasi sesuai peran pengguna.",
+          "Dengan Docker, environment development dan deployment tetap konsisten.",
+        ],
+      },
+      stack: [
+        { name: "Laravel + Inertia.js", why: "Backend, REST API, dan halaman dashboard dalam satu aplikasi." },
+        { name: "React.js", why: "Antarmuka dashboard monitoring." },
+        { name: "MariaDB", why: "Menyimpan data kendaraan dan pengguna." },
+        { name: "Docker", why: "Environment development dan deployment yang konsisten." },
+      ],
+    },
+    {
+      slug: "parking-configuration-system",
+      name: "Parking Configuration System",
+      summary:
+        "Sistem untuk mengatur tarif dan aturan parkir secara fleksibel, dirancang supaya mudah mengikuti perubahan kebutuhan bisnis.",
+      lead:
+        "Sistem konfigurasi parkir untuk mengelola tarif, aturan parkir, dan kebutuhan operasional. Saya merancang struktur database, business logic, dan backend API-nya.",
+      tech: ["Laravel", "Inertia.js", "Vue.js", "MySQL", "REST API", "Docker"],
+      meta: [
+        { label: "Peran", value: "Backend developer" },
+        { label: "Tipe", value: "Aplikasi web" },
+        { label: "Fokus", value: "Desain database, business logic" },
+      ],
+      story: {
+        problem: [
+          "Tarif dan aturan parkir punya banyak variasi dan sering berubah. Kalau aturan itu ditulis langsung di kode, setiap perubahan bisnis berarti perubahan kode.",
+        ],
+        built: [
+          "Sistem konfigurasi untuk mengelola tarif, aturan parkir, dan data operasional dari satu tempat.",
+          "Struktur database dan business logic saya rancang supaya berbagai skenario tarif bisa diatur lewat konfigurasi.",
+        ],
+        role: [
+          "Saya mendesain struktur database dan business logic, lalu membangun backend API untuk pengelolaan data konfigurasi dan operasional parkir.",
+        ],
+        challenge: [
+          "Tantangan utamanya adalah membuat model data yang cukup fleksibel untuk menampung berbagai skenario tarif tanpa menjadi rumit untuk dirawat.",
+        ],
+        result: [
+          "Sistem dirancang supaya mudah dikembangkan saat kebutuhan bisnis berubah.",
+        ],
+      },
+      stack: [
+        { name: "Laravel + Inertia.js", why: "Backend API dan halaman konfigurasi dalam satu aplikasi." },
+        { name: "Vue.js", why: "Antarmuka pengelolaan tarif dan aturan parkir." },
+        { name: "MySQL", why: "Menyimpan konfigurasi tarif dan data operasional." },
+        { name: "Docker", why: "Environment development dan deployment yang konsisten." },
+      ],
+    },
+    {
+      slug: "sumbangin-aja",
+      name: "Sumbangin Aja",
+      summary:
+        "Platform Android untuk berbagi makanan. Finalis hackathon Politeknik Negeri Malang 2021 dari 1500+ peserta se-Indonesia.",
+      lead:
+        "Sumbangin Aja adalah platform berbagi makanan berbasis Android. Aplikasi ini terpilih sebagai finalis hackathon Politeknik Negeri Malang 2021 dari 1500+ peserta se-Indonesia.",
+      tech: ["Android"],
+      meta: [
+        { label: "Tahun", value: "2021" },
+        { label: "Ajang", value: "Hackathon Politeknik Negeri Malang" },
+        { label: "Hasil", value: "Finalis dari 1500+ peserta" },
+        { label: "Platform", value: "Android" },
+      ],
+      story: {
+        problem: [
+          "Makanan yang masih layak sering terbuang, padahal ada orang di sekitar yang membutuhkannya.",
+        ],
+        built: [
+          "Sumbangin Aja mempertemukan orang yang punya makanan berlebih dengan orang yang membutuhkannya lewat aplikasi Android.",
+        ],
+        role: [
+          "Saya ikut mengembangkan aplikasi ini untuk kompetisi hackathon tingkat nasional di Politeknik Negeri Malang.",
+        ],
+        challenge: [
+          "Aplikasi harus dibangun dan dipresentasikan dalam waktu kompetisi yang terbatas.",
+        ],
+        result: [
+          "Terpilih sebagai finalis dari 1500+ peserta se-Indonesia pada Agustus 2021.",
+        ],
+      },
+      stack: [{ name: "Android", why: "Platform mobile agar aplikasi mudah dipakai langsung dari ponsel." }],
+    },
   ] satisfies Project[] as Project[],
 
   // Urutkan dari yang terbaru.
   experience: [
     {
-      role: "[Posisi]",
-      place: "[Perusahaan]",
-      period: "[Tahun] sampai sekarang",
+      role: "Freelance Backend / Web Developer",
+      place: "Self-employed, Bondowoso",
+      period: "Agu 2024 sampai sekarang",
       summary:
-        "[Satu kalimat tentang tanggung jawab atau hasil kerjamu. Pakai angka hanya jika memang ada datanya.]",
+        "Membangun backend Laravel untuk beberapa aplikasi bisnis: REST API, autentikasi, integrasi API pihak ketiga, dan deployment dengan Docker. Termasuk rebuild Gym Management System multi-cabang dengan integrasi face recognition.",
     },
     {
-      role: "[Posisi]",
-      place: "[Perusahaan]",
-      period: "[Tahun] sampai [Tahun]",
-      summary: "[Satu kalimat tentang tanggung jawab atau hasil kerjamu.]",
+      role: "Backend Developer (Magang)",
+      place: "PT Kreasi Cyber Indonesia, Bondowoso",
+      period: "Sep 2023 sampai Des 2023",
+      summary:
+        "Membangun 3 aplikasi Laravel dari awal sampai deployment. Penerapan clean architecture menurunkan bug hingga 20%, dan containerization dengan Docker meningkatkan efisiensi deployment hingga 30%.",
     },
-    { role: "[Jurusan]", place: "[Kampus]", period: "[Tahun] sampai [Tahun]" },
+    {
+      role: "Sarjana Terapan Ilmu Komputer",
+      place: "Politeknik Negeri Jember",
+      period: "2020 sampai 2024",
+      summary: "Finalis hackathon nasional Politeknik Negeri Malang (2021) dan pemegang HKI untuk Website Polijepay (2023).",
+    },
+    {
+      role: "Web Developer",
+      place: "CV. SyammerTech, Gresik",
+      period: "Okt 2019 sampai Okt 2020",
+      summary:
+        "Mengembangkan dan merawat lebih dari 5 aplikasi web dengan Laravel dan CodeIgniter 3, termasuk desain dan pengelolaan database MySQL.",
+    },
   ] satisfies Job[] as Job[],
 
-  // CV yang bisa diunduh. Ganti public/cv.pdf dengan CV asli kamu, atau kosongkan ("") untuk menyembunyikan tombolnya.
+  // CV yang bisa diunduh. Kosongkan ("") untuk menyembunyikan tombolnya.
   cvUrl: "/cv.pdf",
-  cvFileName: "CV-Nama-Kamu.pdf",
+  cvFileName: "CV-Fahmi-Dafrin-Maulana.pdf",
 
-  // Isi `href` agar baris kontak menjadi link, mis. "mailto:kamu@domain.dev".
   contact: [
-    { label: "email", value: "[email kamu]", href: "" },
-    { label: "github", value: "github.com/[username]", href: "" },
-    { label: "linkedin", value: "linkedin.com/in/[username]", href: "" },
+    { label: "email", value: "fahmidafrinmaulana@gmail.com", href: "mailto:fahmidafrinmaulana@gmail.com" },
+    { label: "whatsapp", value: "+62 858 5365 6272", href: "https://wa.me/6285853656272" },
+    { label: "linkedin", value: "linkedin.com/in/fahmi-dafrin-maulana", href: "https://www.linkedin.com/in/fahmi-dafrin-maulana/" },
+    { label: "github", value: "github.com/destroylord", href: "https://github.com/destroylord" },
   ],
 };
