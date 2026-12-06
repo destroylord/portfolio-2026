@@ -1,4 +1,4 @@
-# Portfolio (Next.js, ekspor statis)
+# Portfolio (Next.js, ekspor statis → Cloudflare)
 
 ## 1. Isi data asli
 Semua isi ada di **`content.ts`**, termasuk cerita tiap proyek (`projects[].story` dan `projects[].stack`).
@@ -11,6 +11,7 @@ Ganti `public/cv.pdf` dengan CV asli kamu (atau kosongkan `cvUrl` untuk menyembu
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # hasil statis di folder out/
+npm run preview  # build + sajikan out/ lewat runtime Workers lokal (wrangler dev)
 ```
 
 ## 3. SEO yang sudah disiapkan
@@ -20,7 +21,11 @@ npm run build    # hasil statis di folder out/
 - Font di-host sendiri lewat `next/font`, semua konten di-render ke HTML statis
 
 ## 4. Publikasikan
-- **Vercel**: import repo di vercel.com, atau `npx vercel`.
-- **Netlify / GitHub Pages**: upload isi folder `out/`.
+Situs ini ekspor statis murni (`output: "export"`), tanpa adapter.
+
+- **Cloudflare Workers (Static Assets)**: konfigurasi ada di `wrangler.jsonc` (`assets.directory = ./out`, tanpa `main`).
+  - Dari lokal: `npx wrangler login`, lalu `npm run deploy`.
+  - Workers Builds (Git integration): Build command `npm run build`, Deploy command `npx wrangler deploy`.
+- **Cloudflare Pages**: Build command `npm run build`, Build output directory `out`.
 
 Lalu daftarkan domain di Google Search Console dan kirim `sitemap.xml`.

@@ -1,4 +1,8 @@
-/** Ekspor statis: hasil build ada di folder `out/`, bisa di-host di mana saja. */
+/**
+ * Ekspor statis murni: hasil build ada di folder `out/` dan di-deploy
+ * ke Cloudflare Workers Static Assets (lihat wrangler.jsonc) tanpa adapter.
+ * @type {import('next').NextConfig}
+ */
 const nextConfig = {
   output: "export",
   trailingSlash: true,

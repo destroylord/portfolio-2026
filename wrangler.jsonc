@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-next",
+  "compatibility_date": "2026-12-01",
+  // Tanpa "main": Worker hanya menyajikan file statis dari `out/` (hasil `next build`).
+  "assets": {
+    "directory": "./out",
+    // Cocok dengan `trailingSlash: true` (/proyek/x -> /proyek/x/)
+    "html_handling": "auto-trailing-slash",
+    // Sajikan out/404.html untuk URL yang tidak ada
+    "not_found_handling": "404-page"
+  }
+}
