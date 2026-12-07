@@ -5,7 +5,12 @@ import "./globals.css";
 
 // Font di-host sendiri oleh Next.js: tanpa request ke Google saat halaman dibuka.
 const display = Schibsted_Grotesk({ subsets: ["latin"], weight: ["500", "700", "800"], variable: "--font-schibsted" });
-const body = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-instrument" });
+const body = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-instrument",
+});
 const mono = Martian_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-martian" });
 
 const title = `${content.name} · ${content.role}`;

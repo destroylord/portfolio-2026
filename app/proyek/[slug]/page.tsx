@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { content as c } from "@/content";
-import { Text } from "@/components/Text";
+import { Text, plain } from "@/components/Text";
+import { Thread } from "@/components/Thread";
 import { Motion } from "@/components/Motion";
 import { BottomBar, DraftNote, Footer, Header } from "@/components/Chrome";
 
@@ -19,23 +20,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = c.projects.find((x) => x.slug === slug);
   if (!p) return {};
   const title = `${p.name} · ${c.name}`;
+  const description = plain(p.lead);
   return {
     title,
-    description: p.lead,
+    description,
     alternates: { canonical: `/proyek/${p.slug}/` },
-    openGraph: { type: "article", title, description: p.lead, url: `/proyek/${p.slug}/`, locale: "id_ID" },
-    twitter: { card: "summary", title, description: p.lead },
+    openGraph: { type: "article", title, description, url: `/proyek/${p.slug}/`, locale: "id_ID" },
+    twitter: { card: "summary", title, description },
   };
-}
-
-function Prose({ paragraphs }: { paragraphs: string[] }) {
-  return (
-    <div className="prose">
-      {paragraphs.map((t, i) => (
-        <p key={i} className="reveal"><Text>{t}</Text></p>
-      ))}
-    </div>
-  );
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -50,7 +42,7 @@ export default async function ProjectPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: p.name,
-    description: p.lead,
+    description: plain(p.lead),
     url: `${c.siteUrl}/proyek/${p.slug}/`,
     keywords: p.stack.map((s) => s.name).join(", "),
     author: { "@type": "Person", name: c.name, url: `${c.siteUrl}/` },
@@ -66,6 +58,24 @@ export default async function ProjectPage({ params }: Props) {
     { id: "hasil", title: "Hasil dan pelajaran", body: p.story.result },
   ];
 
+  // Penomoran thread berlanjut dari bagian pertama sampai terakhir (1/9, 2/9, ...).
+  const story = [...sections, ...after];
+  const total = story.reduce((n, s) => n + s.body.length, 0);
+  const startOf = (id: string) => {
+    let n = 1;
+    for (const s of story) {
+      if (s.id === id) break;
+      n += s.body.length;
+    }
+    return n;
+  };
+  const renderStory = (s: (typeof sections)[number]) => (
+    <section key={s.id} aria-labelledby={`h-${s.id}`}>
+      <h2 id={`h-${s.id}`} className="reveal">{s.title}</h2>
+      <Thread className="prose" posts={s.body} start={startOf(s.id)} total={total} />
+    </section>
+  );
+
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -74,7 +84,7 @@ export default async function ProjectPage({ params }: Props) {
       <Header onHome={false} current="proyek" />
 
       <main id="main" className="wrap case">
-        <a className="back" href="/#proyek">Kembali ke semua proyek</a>
+        <a className="back" href="/proyek/">Kembali ke semua proyek</a>
 
         <header className="case-head">
           <p className="prompt" data-typing aria-hidden="true">
@@ -101,12 +111,7 @@ export default async function ProjectPage({ params }: Props) {
           )}
         </header>
 
-        {sections.map((s) => (
-          <section key={s.id} aria-labelledby={`h-${s.id}`}>
-            <h2 id={`h-${s.id}`} className="reveal">{s.title}</h2>
-            <Prose paragraphs={s.body} />
-          </section>
-        ))}
+        {sections.map(renderStory)}
 
         <section aria-labelledby="h-stack">
           <h2 id="h-stack" className="reveal">Stack yang dipakai</h2>
@@ -120,12 +125,7 @@ export default async function ProjectPage({ params }: Props) {
           </dl>
         </section>
 
-        {after.map((s) => (
-          <section key={s.id} aria-labelledby={`h-${s.id}`}>
-            <h2 id={`h-${s.id}`} className="reveal">{s.title}</h2>
-            <Prose paragraphs={s.body} />
-          </section>
-        ))}
+        {after.map(renderStory)}
 
         <nav className="pager" aria-label="Proyek lain">
           {prev && (
@@ -147,7 +147,7 @@ export default async function ProjectPage({ params }: Props) {
       <BottomBar
         items={[
           { href: "/#beranda", label: "Beranda" },
-          { href: "/#proyek", label: "Proyek", current: true },
+          { href: "/proyek/", label: "Proyek", current: true },
           { href: "/#kontak", label: "Kontak" },
           ...(c.cvUrl ? [{ href: c.cvUrl, label: "Unduh CV", download: c.cvFileName }] : []),
         ]}

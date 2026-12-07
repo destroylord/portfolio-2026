@@ -86,6 +86,23 @@ code { font: 400 0.85em var(--font-mono); }
 }
 .draft-note b { color: var(--text); }
 
+/* Penekanan di dalam teks (dari format ringan di content.ts) */
+strong { font-weight: 600; color: var(--text); }
+em { font-style: italic; }
+mark {
+  color: var(--text); font-weight: 600;
+  background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 32%, transparent) 62%);
+  padding-inline: 1px;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.role strong, .summary strong, .proj p strong { color: var(--text); }
+
+/* Thread: di layar lebar tampil sebagai paragraf biasa; versi ponsel ada di media query di bawah */
+.thread .avatar, .thread .post-head { display: none; }
+.thread .post-text { margin: 0 0 18px; max-width: 62ch; }
+.thread .post:last-child .post-text { margin-bottom: 0; }
+.prose .post-text { line-height: 1.75; }
+
 /* Placeholder */
 .ph { text-decoration: underline dashed var(--muted); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 
@@ -150,7 +167,6 @@ h3 { font-weight: 700; font-size: var(--t-lg); line-height: 1.3; }
 
 /* Tentang: dua kolom */
 .about { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-.about p:not(.prompt) { max-width: 62ch; margin: 0 0 18px; }
 .facts { margin: 0; display: grid; gap: 18px; padding-top: 6px; }
 .facts dt, .meta dt { font: 400 0.75rem var(--font-mono); color: var(--muted); margin-bottom: 2px; }
 .facts dd, .meta dd { margin: 0; }
@@ -185,6 +201,23 @@ h3 { font-weight: 700; font-size: var(--t-lg); line-height: 1.3; }
 .proj-list .proj { padding-block: 24px; border-bottom: 1px solid var(--line); transition: transform 0.25s var(--ease); }
 .proj-list .proj:last-child { border-bottom: 0; }
 .proj-list .proj:hover { transform: translateX(4px); }
+
+/* Tombol "Lihat semua proyek": hanya muncul kalau proyek lebih banyak dari batas beranda */
+.see-all {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 48px; margin-top: 20px;
+  border: 1px dashed var(--line); border-radius: 6px;
+  font-weight: 600; text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.see-all::after { content: "→" / ""; color: var(--accent); transition: transform 0.2s var(--ease); }
+.see-all:hover { border-color: var(--accent); }
+.see-all:hover::after { transform: translateX(3px); }
+.see-all-count {
+  font: 400 0.72rem var(--font-mono); color: var(--muted);
+  padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px;
+}
+.all-projects { padding-top: 8px; }
 
 /* Pengalaman: log git */
 .log { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
@@ -222,8 +255,6 @@ h3 { font-weight: 700; font-size: var(--t-lg); line-height: 1.3; }
 
 .case section { padding-block: 48px; }
 .prose { max-width: 65ch; }
-.prose p { margin: 0 0 18px; line-height: 1.75; }
-.prose p:last-child { margin-bottom: 0; }
 
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding-block: 48px; }
 .pager a {
@@ -253,8 +284,16 @@ h3 { font-weight: 700; font-size: var(--t-lg); line-height: 1.3; }
 
 /* Ponsel: menu pindah ke bottom bar */
 @media (max-width: 640px) {
-  :root { --gutter: 16px; --bar-h: calc(64px + env(safe-area-inset-bottom, 0px)); }
-  body { font-size: 1.0625rem; }
+  /* Skala huruf ponsel: lebih kecil dan rapat, ritme seperti membaca thread */
+  :root {
+    --gutter: 16px; --bar-h: calc(64px + env(safe-area-inset-bottom, 0px));
+    --t-sm: 0.8125rem;
+    --t-base: 0.9375rem;
+    --t-lg: 1rem;
+    --t-xl: 1.3125rem;
+    --t-hero: 2.25rem;
+  }
+  body { font-size: var(--t-base); line-height: 1.6; }
   .nav nav { display: none; }
   .bottombar {
     display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
@@ -275,18 +314,73 @@ h3 { font-weight: 700; font-size: var(--t-lg); line-height: 1.3; }
   .bottombar a[aria-current="true"]::before { background: var(--accent); opacity: 1; transform: scale(1.4); }
   .bottombar a:active { transform: scale(0.96); }
 
-  section { padding-block: 56px; scroll-margin-top: 64px; }
-  .hero { padding-block: 48px 48px; }
-  .actions .btn { flex: 1 1 100%; }
+  section { padding-block: 40px; scroll-margin-top: 64px; }
+  h2 { margin-bottom: 18px; }
+  .prompt { font-size: 0.72rem; margin-bottom: 10px; }
+  .hero { padding-block: 36px 40px; }
+  .hero h1 { line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 14px; }
+  .role { margin-bottom: 24px; }
+  /* Tombol hero: ringkas, berbaris dan mengisi lebar baris (2 + 1 di layar sempit) */
+  .btn { min-height: 40px; padding-inline: 14px; gap: 6px; font-size: var(--t-sm); border-radius: 6px; }
+  .btn-meta { font-size: 0.62rem; }
+  .actions { gap: 8px; }
+  .actions .btn { flex: 1 1 auto; }
+  .contact-lead { font-size: 1.125rem; line-height: 1.4; margin-bottom: 20px; }
+  .proj-list .proj { padding-block: 18px; }
+  .proj { gap: 6px; }
+  .see-all { min-height: 42px; margin-top: 12px; font-size: var(--t-sm); }
+  .tech { font-size: 0.7rem; }
+  .log { gap: 22px; }
+  .case-head h1 { font-size: 1.75rem; line-height: 1.1; margin-bottom: 14px; }
+  .case-head .lead { margin-bottom: 20px; }
+  .meta { gap: 12px 28px; margin-bottom: 20px; }
+
+  /* Thread: avatar + nama + nomor urut, disambung garis vertikal */
+  .thread { max-width: none; }
+  .thread .post {
+    position: relative;
+    display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px;
+    padding-bottom: 20px;
+  }
+  .thread .post:last-child { padding-bottom: 0; }
+  .thread .post:not(:last-child)::before {
+    content: ""; position: absolute; left: 17px; top: 44px; bottom: 6px;
+    width: 2px; border-radius: 2px; background: var(--line);
+  }
+  .thread .avatar {
+    display: grid; place-items: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--surface); border: 1px solid var(--line);
+    font: 500 0.68rem var(--font-mono); color: var(--accent); letter-spacing: 0.02em;
+  }
+  .thread .post-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px;
+    margin: 0 0 2px; font-size: var(--t-sm); line-height: 1.5; color: var(--muted);
+  }
+  .thread .post-head b { color: var(--text); font-weight: 600; }
+  .thread .post-num { margin-left: auto; font: 400 0.7rem var(--font-mono); }
+  .thread .post-text, .prose .post-text { margin: 0; max-width: none; line-height: 1.6; }
+
+  /* Cerita proyek: bagian-bagian dibaca sebagai satu thread yang bersambung */
+  .case section { padding-block: 28px; }
+  .case h2 { font-size: 1.0625rem; margin-bottom: 14px; }
+  .case h2::before { content: "# " / ""; color: var(--accent); font-family: var(--font-mono); font-weight: 400; }
   .facts { grid-template-columns: 1fr; }
   .rows > div, .contact-list > div { grid-template-columns: 1fr; gap: 2px; }
   .contact-list > div { padding-block: 6px; }
   .featured { padding: 22px; }
   .log li { grid-template-columns: 1fr; gap: 2px; }
   .case-head { padding-block: 24px 40px; }
-  .case section { padding-block: 40px; }
-  .pager { grid-template-columns: 1fr; }
-  .pager .next { grid-column: auto; }
+  /* Navigasi proyek: dua kartu kecil berdampingan, judul maksimal dua baris */
+  .pager { gap: 8px; padding-block: 24px 28px; }
+  .pager a { gap: 2px; padding: 10px 12px; border-radius: 6px; }
+  .pager small { font-size: 0.66rem; }
+  .pager .prev small::before { content: "← " / ""; }
+  .pager .next small::after { content: " →" / ""; }
+  .pager span {
+    font-size: var(--t-sm); line-height: 1.35;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  }
   .footer { padding-bottom: 32px; }
 }
 

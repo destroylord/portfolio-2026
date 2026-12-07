@@ -1,5 +1,7 @@
 import { content as c } from "@/content";
 import { Text } from "@/components/Text";
+import { Thread } from "@/components/Thread";
+import { FeaturedProject, ProjectList } from "@/components/Projects";
 import { Motion } from "@/components/Motion";
 import { BottomBar, DraftNote, Footer, Header } from "@/components/Chrome";
 
@@ -23,7 +25,9 @@ function Prompt({ children }: { children: string }) {
 }
 
 export default function Home() {
-  const [featured, ...others] = c.projects;
+  // Beranda hanya menampilkan beberapa proyek teratas; sisanya ada di /proyek/.
+  const [featured, ...others] = c.projects.slice(0, c.homeProjectLimit);
+  const hasMore = c.projects.length > c.homeProjectLimit;
 
   return (
     <>
@@ -57,9 +61,7 @@ export default function Home() {
           <div>
             <Prompt>cat tentang.md</Prompt>
             <h2 id="h-tentang" className="reveal">Tentang saya</h2>
-            {c.about.map((p, i) => (
-              <p key={i} className="reveal"><Text>{p}</Text></p>
-            ))}
+            <Thread posts={c.about} />
           </div>
           <dl className="facts reveal">
             {c.facts.map((f) => (
@@ -88,25 +90,14 @@ export default function Home() {
           <Prompt>ls proyek/</Prompt>
           <h2 id="h-proyek" className="reveal">Proyek pilihan</h2>
 
-          {featured && (
-            <article className="proj featured reveal">
-              <h3><a href={`/proyek/${featured.slug}/`}><Text>{featured.name}</Text></a></h3>
-              <p><Text>{featured.summary}</Text></p>
-              <p className="tech"><Text>{featured.tech.join(" · ")}</Text></p>
-              <p className="read-more">Baca cerita proyek</p>
-            </article>
-          )}
+          {featured && <FeaturedProject p={featured} />}
+          <ProjectList projects={others} />
 
-          <ul className="proj-list">
-            {others.map((p) => (
-              <li className="proj reveal" key={p.slug}>
-                <h3><a href={`/proyek/${p.slug}/`}><Text>{p.name}</Text></a></h3>
-                <p><Text>{p.summary}</Text></p>
-                <p className="tech"><Text>{p.tech.join(" · ")}</Text></p>
-                <p className="read-more">Baca cerita proyek</p>
-              </li>
-            ))}
-          </ul>
+          {hasMore && (
+            <a className="see-all reveal" href="/proyek/">
+              Lihat semua proyek <span className="see-all-count">{c.projects.length}</span>
+            </a>
+          )}
         </section>
 
         <section id="pengalaman" aria-labelledby="h-pengalaman">

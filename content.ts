@@ -1,6 +1,9 @@
 /*
   Semua isi portfolio ada di file ini.
   Teks di dalam [ ... ] otomatis tampil bergaris putus-putus sebagai placeholder.
+  Format ringan: **tebal** untuk poin penting, *miring* untuk istilah atau nada,
+  ==sorot== untuk angka dan hasil kunci, `kode` untuk nama teknis. Jangan berlebihan:
+  satu sampai dua penekanan per paragraf sudah cukup.
   Selama `draft` bernilai true, situs menampilkan catatan draf.
 */
 
@@ -45,14 +48,14 @@ export const content = {
   handle: "dafrinmaulana",
   role: "Backend Developer",
   tagline:
-    "Saya merancang backend Laravel yang siap tumbuh, dari sistem gym multi-cabang sampai absensi otomatis lewat face recognition di gerbang masuk.",
+    "Saya merancang **backend Laravel yang siap tumbuh**, dari sistem gym multi-cabang sampai absensi otomatis lewat *face recognition* di gerbang masuk.",
   description:
     "Fahmi Dafrin Maulana, Backend Developer Laravel dari Bondowoso. 3+ tahun membangun REST API, sistem multi-cabang, dan integrasi perangkat yang siap tumbuh.",
 
   about: [
-    "Saya backend developer dari Bondowoso, Jawa Timur, dengan pengalaman lebih dari 3 tahun di ekosistem Laravel. Saya mulai pada 2019 dengan Laravel dan CodeIgniter 3, dan sekarang lebih banyak mengerjakan aplikasi operasional bisnis: manajemen gym, tracking kendaraan, dan konfigurasi tarif parkir.",
-    "Fokus saya ada di arsitektur dan skalabilitas aplikasi. Saya memisahkan business logic dengan rapi, merancang database yang tahan terhadap aturan bisnis yang berubah, dan menjalankan semuanya di Docker supaya development dan production berperilaku sama. Proyek terakhir saya adalah rebuild Gym Management System yang melayani banyak cabang dalam satu sistem dan terhubung langsung ke perangkat absensi.",
-    "Saya lulusan Sarjana Terapan Ilmu Komputer Politeknik Negeri Jember dan pernah menjadi finalis hackathon nasional di Politeknik Negeri Malang dari 1500+ peserta. Saat ini saya terbuka untuk proyek freelance maupun posisi full-time.",
+    "Saya backend developer dari Bondowoso, Jawa Timur, dengan pengalaman **lebih dari 3 tahun di ekosistem Laravel**. Saya mulai pada 2019 dengan Laravel dan CodeIgniter 3, dan sekarang lebih banyak mengerjakan **aplikasi operasional bisnis**: manajemen gym, tracking kendaraan, dan konfigurasi tarif parkir.",
+    "Fokus saya ada di **arsitektur dan skalabilitas aplikasi**. Saya memisahkan business logic dengan rapi, merancang database yang *tahan terhadap aturan bisnis yang berubah*, dan menjalankan semuanya di Docker supaya **development dan production berperilaku sama**. Proyek terakhir saya adalah **rebuild Gym Management System** yang melayani banyak cabang dalam satu sistem dan terhubung langsung ke perangkat absensi.",
+    "Saya lulusan Sarjana Terapan Ilmu Komputer Politeknik Negeri Jember dan pernah menjadi **finalis hackathon nasional** di Politeknik Negeri Malang dari ==1500+ peserta==. Saat ini saya **terbuka untuk proyek freelance maupun posisi full-time**.",
   ],
   facts: [
     { label: "Lokasi", value: "Bondowoso, Jawa Timur" },
@@ -67,7 +70,7 @@ export const content = {
     { label: "Backend", value: "Laravel, CodeIgniter, Inertia.js, REST API, Authentication & Authorization" },
     { label: "Frontend", value: "React.js, Vue.js, HTML, CSS, Tailwind CSS, Bootstrap" },
     { label: "Database", value: "MySQL, MariaDB, PostgreSQL" },
-    { label: "Storage", value: "MinIO (S3 compatible storage)" },
+    { label: "Storage", value: "MinIO, RustFS (S3 compatible storage)," },
     { label: "DevOps", value: "Docker, Jenkins, GitHub Actions, CI/CD, Linux" },
     { label: "Version control", value: "Git, GitHub, GitLab" },
     { label: "Testing", value: "Laravel Dusk (E2E), k6 (stress test)" },
@@ -75,15 +78,19 @@ export const content = {
     { label: "Lainnya", value: "Clean architecture, multi-branch system, SEO analytics" },
   ],
 
-  // Proyek pertama tampil paling besar.
+  // Jumlah proyek yang tampil di beranda. Kalau proyek lebih banyak dari ini,
+  // muncul tombol "Lihat semua proyek" yang menuju halaman /proyek/.
+  homeProjectLimit: 5,
+
+  // Proyek pertama tampil paling besar. Urutkan dari yang paling ingin ditonjolkan.
   projects: [
     {
       slug: "gym-management-system",
       name: "Gym Management System (Rebuild)",
       summary:
-        "Rebuild sistem gym agar membership, kelas, reservasi ruangan, dan pembayaran untuk banyak cabang berjalan dari satu aplikasi. Kehadiran member tercatat otomatis lewat face recognition device dan attendance gate.",
+        "Rebuild sistem gym agar membership, kelas, reservasi ruangan, dan pembayaran untuk banyak cabang berjalan dari satu aplikasi. Kehadiran member **tercatat otomatis** lewat *face recognition device* dan *attendance gate*.",
       lead:
-        "Rebuild Gym Management System yang menyatukan membership, kelas, pembayaran, dan absensi banyak cabang dalam satu sistem. Saya mengerjakan backend-nya, termasuk integrasi face recognition device dan attendance gate.",
+        "Rebuild Gym Management System yang menyatukan membership, kelas, pembayaran, dan absensi **banyak cabang dalam satu sistem**. Saya mengerjakan backend-nya, termasuk integrasi face recognition device dan attendance gate.",
       tech: ["Laravel", "Inertia.js", "React.js", "MySQL", "MinIO", "Docker"],
       meta: [
         { label: "Konteks", value: "Proyek freelance" },
@@ -93,21 +100,21 @@ export const content = {
       ],
       story: {
         problem: [
-          "Aplikasi gym versi lama sulit dirawat dan sulit ditambah fitur baru. Sementara itu kebutuhan operasionalnya terus bertambah: lebih dari satu cabang, pembayaran membership dan kelas, serta pencatatan kehadiran member dan staf.",
+          "Aplikasi gym versi lama **sulit dirawat dan sulit ditambah fitur baru**. Sementara itu kebutuhan operasionalnya terus bertambah: lebih dari satu cabang, pembayaran membership dan kelas, serta pencatatan kehadiran member dan staf.",
         ],
         built: [
           "Saya membangun ulang sistemnya dengan Laravel, Inertia.js, dan React. Modulnya mencakup Membership Management, Class Management, Room Reservation, Attendance Tracking, dan Shift Attendance untuk staf, semuanya dikelola terpusat.",
-          "Keputusan teknis terpenting adalah Multi-Branch Management. Semua cabang dikelola dari satu sistem dan satu basis kode, sehingga fitur baru langsung tersedia di setiap cabang. File aplikasi disimpan terpusat di MinIO (S3 compatible), dan seluruh environment berjalan di Docker.",
+          "Keputusan teknis terpenting adalah **Multi-Branch Management**. Semua cabang dikelola dari satu sistem dan satu basis kode, sehingga ==fitur baru langsung tersedia di setiap cabang==. File aplikasi disimpan terpusat di MinIO (S3 compatible), dan seluruh environment berjalan di Docker.",
         ],
         role: [
           "Saya bekerja sebagai backend developer freelance dalam tim kecil. Tanggung jawab saya meliputi struktur backend, REST API, payment integration, integrasi perangkat absensi, serta refactoring aplikasi.",
         ],
         challenge: [
-          "Bagian yang paling menuntut adalah menghubungkan aplikasi web dengan perangkat fisik. Data dari face recognition device dan attendance gate harus masuk ke sistem secara otomatis dan tercatat sebagai kehadiran member yang tepat.",
+          "Bagian yang paling menuntut adalah **menghubungkan aplikasi web dengan perangkat fisik**. Data dari face recognition device dan attendance gate harus masuk ke sistem secara otomatis dan *tercatat sebagai kehadiran member yang tepat*.",
         ],
         result: [
-          "Operasional gym, mulai dari membership, kelas, reservasi ruangan, pembayaran, sampai absensi member dan staf, sekarang berjalan dari satu sistem terpusat untuk semua cabang.",
-          "Struktur aplikasi saya refactor dan optimasi supaya lebih stabil dan modul baru bisa ditambahkan tanpa membongkar modul yang sudah ada.",
+          "Operasional gym, mulai dari membership, kelas, reservasi ruangan, pembayaran, sampai absensi member dan staf, sekarang berjalan dari ==satu sistem terpusat untuk semua cabang==.",
+          "Struktur aplikasi saya refactor dan optimasi supaya lebih stabil dan **modul baru bisa ditambahkan tanpa membongkar modul yang sudah ada**.",
         ],
       },
       stack: [
@@ -133,7 +140,7 @@ export const content = {
       ],
       story: {
         problem: [
-          "Pengelola perlu memantau data kendaraan secara real-time dari satu dashboard dan bertukar data dengan sistem lain. Setiap pengguna juga butuh hak akses yang berbeda sesuai perannya.",
+          "Pengelola perlu **memantau data kendaraan secara real-time dari satu dashboard** dan bertukar data dengan sistem lain. Setiap pengguna juga butuh hak akses yang berbeda sesuai perannya.",
         ],
         built: [
           "Aplikasi web dengan dashboard monitoring untuk melihat dan mengelola data kendaraan secara real-time.",
@@ -143,10 +150,10 @@ export const content = {
           "Saya mengerjakan sisi backend: merancang REST API, menerapkan Authentication & Authorization berbasis peran, mengintegrasikan API eksternal, dan menyiapkan Docker untuk development dan deployment.",
         ],
         challenge: [
-          "Tantangannya ada di pertukaran data antar sistem. Data dari API eksternal harus diolah ke bentuk yang sama dengan data internal supaya dashboard menampilkan informasi yang konsisten.",
+          "Tantangannya ada di **pertukaran data antar sistem**. Data dari API eksternal harus diolah ke bentuk yang sama dengan data internal supaya dashboard menampilkan informasi yang konsisten.",
         ],
         result: [
-          "Data kendaraan bisa dipantau dari satu dashboard, dengan akses yang dibatasi sesuai peran pengguna.",
+          "Data kendaraan ==bisa dipantau dari satu dashboard==, dengan **akses yang dibatasi sesuai peran pengguna**.",
           "Dengan Docker, environment development dan deployment tetap konsisten.",
         ],
       },
@@ -172,20 +179,20 @@ export const content = {
       ],
       story: {
         problem: [
-          "Tarif dan aturan parkir punya banyak variasi dan sering berubah. Kalau aturan itu ditulis langsung di kode, setiap perubahan bisnis berarti perubahan kode.",
+          "Tarif dan aturan parkir punya banyak variasi dan sering berubah. Kalau aturan itu ditulis langsung di kode, *setiap perubahan bisnis berarti perubahan kode*.",
         ],
         built: [
           "Sistem konfigurasi untuk mengelola tarif, aturan parkir, dan data operasional dari satu tempat.",
-          "Struktur database dan business logic saya rancang supaya berbagai skenario tarif bisa diatur lewat konfigurasi.",
+          "Struktur database dan business logic saya rancang supaya berbagai skenario tarif **bisa diatur lewat konfigurasi**, bukan lewat kode.",
         ],
         role: [
           "Saya mendesain struktur database dan business logic, lalu membangun backend API untuk pengelolaan data konfigurasi dan operasional parkir.",
         ],
         challenge: [
-          "Tantangan utamanya adalah membuat model data yang cukup fleksibel untuk menampung berbagai skenario tarif tanpa menjadi rumit untuk dirawat.",
+          "Tantangan utamanya adalah membuat model data yang **cukup fleksibel** untuk menampung berbagai skenario tarif *tanpa menjadi rumit untuk dirawat*.",
         ],
         result: [
-          "Sistem dirancang supaya mudah dikembangkan saat kebutuhan bisnis berubah.",
+          "Sistem dirancang supaya **mudah dikembangkan saat kebutuhan bisnis berubah**.",
         ],
       },
       stack: [
@@ -199,7 +206,7 @@ export const content = {
       slug: "sumbangin-aja",
       name: "Sumbangin Aja",
       summary:
-        "Platform Android untuk berbagi makanan. Finalis hackathon Politeknik Negeri Malang 2021 dari 1500+ peserta se-Indonesia.",
+        "Platform Android untuk berbagi makanan. **Finalis hackathon** Politeknik Negeri Malang 2021 dari ==1500+ peserta== se-Indonesia.",
       lead:
         "Sumbangin Aja adalah platform berbagi makanan berbasis Android. Aplikasi ini terpilih sebagai finalis hackathon Politeknik Negeri Malang 2021 dari 1500+ peserta se-Indonesia.",
       tech: ["Android"],
@@ -211,7 +218,7 @@ export const content = {
       ],
       story: {
         problem: [
-          "Makanan yang masih layak sering terbuang, padahal ada orang di sekitar yang membutuhkannya.",
+          "Makanan yang masih layak sering terbuang, *padahal ada orang di sekitar yang membutuhkannya*.",
         ],
         built: [
           "Sumbangin Aja mempertemukan orang yang punya makanan berlebih dengan orang yang membutuhkannya lewat aplikasi Android.",
@@ -223,7 +230,7 @@ export const content = {
           "Aplikasi harus dibangun dan dipresentasikan dalam waktu kompetisi yang terbatas.",
         ],
         result: [
-          "Terpilih sebagai finalis dari 1500+ peserta se-Indonesia pada Agustus 2021.",
+          "Terpilih sebagai **finalis dari ==1500+ peserta== se-Indonesia** pada Agustus 2021.",
         ],
       },
       stack: [{ name: "Android", why: "Platform mobile agar aplikasi mudah dipakai langsung dari ponsel." }],
@@ -237,14 +244,14 @@ export const content = {
       place: "Self-employed, Bondowoso",
       period: "Agu 2024 sampai sekarang",
       summary:
-        "Membangun backend Laravel untuk beberapa aplikasi bisnis: REST API, autentikasi, integrasi API pihak ketiga, dan deployment dengan Docker. Termasuk rebuild Gym Management System multi-cabang dengan integrasi face recognition.",
+        "Membangun backend Laravel untuk beberapa aplikasi bisnis: REST API, autentikasi, integrasi API pihak ketiga, dan deployment dengan Docker. Termasuk **rebuild Gym Management System multi-cabang** dengan integrasi face recognition.",
     },
     {
       role: "Backend Developer (Magang)",
       place: "PT Kreasi Cyber Indonesia, Bondowoso",
       period: "Sep 2023 sampai Des 2023",
       summary:
-        "Membangun 3 aplikasi Laravel dari awal sampai deployment. Penerapan clean architecture menurunkan bug hingga 20%, dan containerization dengan Docker meningkatkan efisiensi deployment hingga 30%.",
+        "Membangun **3 aplikasi Laravel** dari awal sampai deployment. Penerapan clean architecture ==menurunkan bug hingga 20%==, dan containerization dengan Docker ==meningkatkan efisiensi deployment hingga 30%==.",
     },
     {
       role: "Sarjana Terapan Ilmu Komputer",
@@ -257,7 +264,7 @@ export const content = {
       place: "CV. SyammerTech, Gresik",
       period: "Okt 2019 sampai Okt 2020",
       summary:
-        "Mengembangkan dan merawat lebih dari 5 aplikasi web dengan Laravel dan CodeIgniter 3, termasuk desain dan pengelolaan database MySQL.",
+        "Mengembangkan dan merawat **lebih dari 5 aplikasi web** dengan Laravel dan CodeIgniter 3, termasuk desain dan pengelolaan database MySQL.",
     },
   ] satisfies Job[] as Job[],
 
