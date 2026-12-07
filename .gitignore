@@ -10,3 +10,8 @@ next-env.d.ts
 
 # TypeScript
 *.tsbuildinfo
+
+# Tools / agent lokal
+.agents/
+.claude/
+skills-lock.json
