@@ -243,6 +243,72 @@ export const content = {
       ],
     },
     {
+      slug: "sistem-monitoring-magang",
+      name: "Sistem Monitoring Magang",
+      summary:
+        "Aplikasi web untuk **memantau kegiatan peserta magang dari satu tempat**: aktivitas harian, kehadiran, dan perkembangan setiap peserta.",
+      lead:
+        "Sistem monitoring magang berbasis web yang membantu pembimbing memantau kegiatan peserta magang. Saya membangunnya dengan Laravel dan Inertia.js.",
+      tech: ["Laravel", "Inertia.js"],
+      meta: [
+        { label: "Peran", value: "Developer" },
+        { label: "Tipe", value: "Aplikasi web" },
+        { label: "Fokus", value: "Monitoring kegiatan magang" },
+      ],
+      story: {
+        problem: [
+          "Kegiatan peserta magang sering dicatat terpisah, misalnya di kertas, chat, atau spreadsheet. Pembimbing jadi **sulit melihat perkembangan setiap peserta** tanpa harus menanyakannya satu per satu.",
+        ],
+        built: [
+          "Aplikasi web tempat peserta mencatat kegiatan magangnya, dan pembimbing bisa *memantau semuanya dari satu dashboard*.",
+        ],
+        role: [
+          "Saya membangun aplikasi ini dengan **Laravel** di sisi backend dan **Inertia.js** untuk halaman-halamannya, sehingga backend dan antarmuka berada dalam satu basis kode.",
+        ],
+        challenge: [
+          "Aplikasi dipakai oleh pengguna dengan peran berbeda. Setiap peran harus **hanya melihat dan mengubah data yang menjadi haknya**.",
+        ],
+        result: [
+          "Kegiatan magang ==tercatat di satu tempat==, dan pembimbing bisa memantau perkembangan peserta tanpa merekap data secara manual.",
+        ],
+      },
+      stack: [
+        { name: "Laravel", why: "Backend, autentikasi, dan pengelolaan data magang." },
+        { name: "Inertia.js", why: "Halaman aplikasi dalam satu basis kode dengan backend, tanpa API terpisah." },
+      ],
+    },
+    {
+      slug: "klasifikasi-sel-darah-merah",
+      name: "Klasifikasi Sel Darah Merah",
+      summary:
+        "Program Python untuk **mengklasifikasikan sel darah merah dari citra**, sebagai alat bantu analisis yang biasanya dilakukan secara manual di bawah mikroskop.",
+      lead:
+        "Proyek klasifikasi sel darah merah berbasis citra menggunakan Python. Program ini mengolah gambar sel darah, lalu menentukan kelas setiap sel secara otomatis.",
+      tech: ["Python"],
+      meta: [
+        { label: "Tipe", value: "Pengolahan citra, klasifikasi" },
+        { label: "Bahasa", value: "Python" },
+      ],
+      story: {
+        problem: [
+          "Mengamati dan mengelompokkan sel darah merah secara manual **butuh waktu dan ketelitian tinggi**, dan hasilnya bisa berbeda antar pengamat.",
+        ],
+        built: [
+          "Program Python yang menerima citra sel darah merah, mengolahnya, lalu *mengklasifikasikan setiap sel* ke dalam kelasnya.",
+        ],
+        role: [
+          "Saya mengerjakan program klasifikasinya dengan **Python**, mulai dari pengolahan citra sampai proses klasifikasi.",
+        ],
+        challenge: [
+          "Kualitas citra mikroskop tidak selalu seragam, misalnya dari sisi pencahayaan dan posisi sel. Citra perlu **diolah terlebih dahulu** supaya klasifikasinya konsisten.",
+        ],
+        result: [
+          "Program dapat ==mengklasifikasikan sel darah merah secara otomatis== dari citra, sebagai alat bantu analisis yang sebelumnya dilakukan manual.",
+        ],
+      },
+      stack: [{ name: "Python", why: "Ekosistem pengolahan citra dan machine learning yang lengkap." }],
+    },
+    {
       slug: "sumbangin-aja",
       name: "Sumbangin Aja",
       summary:
