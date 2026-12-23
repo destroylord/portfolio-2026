@@ -126,6 +126,46 @@ export const content = {
       ],
     },
     {
+      slug: "e-ticketing",
+      name: "E-Ticketing",
+      summary:
+        "Sistem tiket online dari login sampai tiket di tangan: masuk dengan **akun Google**, bayar lewat **QRIS (QRISLY)**, lalu e-ticket **terkirim otomatis ke email** pembeli.",
+      lead:
+        "Aplikasi e-ticketing yang menangani seluruh alur pembelian tiket secara online. Saya membangun backend-nya, termasuk login dengan Google OAuth 2.0, pembayaran QRIS lewat QRISLY, dan pengiriman e-ticket melalui SMTP Google.",
+      tech: ["CodeIgniter 3", "MySQL", "QRISLY (QRIS)", "Google OAuth 2.0", "Google SMTP", "Docker"],
+      meta: [
+        { label: "Peran", value: "Backend developer" },
+        { label: "Tipe", value: "Aplikasi web" },
+        { label: "Fokus", value: "Pembayaran QRIS, autentikasi, email" },
+      ],
+      story: {
+        problem: [
+          "Penjualan tiket yang dicatat manual membuat panitia harus **mengecek bukti transfer satu per satu**, lalu mengirim tiket secara manual. Prosesnya lambat dan rawan salah, apalagi saat pembeli sedang ramai.",
+        ],
+        built: [
+          "Aplikasi e-ticketing dengan alur yang berjalan sendiri: pembeli **login dengan akun Google**, memilih tiket, lalu membayar dengan memindai QRIS. Begitu pembayaran terkonfirmasi, tiket langsung diterbitkan.",
+          "Setiap tiket dikirim ke email pembeli lewat SMTP Google, sehingga pembeli *tidak perlu membuat akun baru atau menunggu konfirmasi manual* dari panitia.",
+        ],
+        role: [
+          "Saya mengerjakan sisi backend: integrasi **Google OAuth 2.0** untuk login, integrasi pembayaran QRIS dengan **QRISLY**, penerbitan e-ticket, dan pengiriman email melalui **SMTP Google**.",
+        ],
+        challenge: [
+          "Bagian paling krusial ada di pembayaran. Status transaksi dari QRISLY harus diverifikasi dulu sebelum tiket diterbitkan, dan notifikasi yang sama **tidak boleh menerbitkan tiket dua kali**.",
+        ],
+        result: [
+          "Alur pembelian berjalan ==dari login sampai tiket terkirim tanpa campur tangan panitia==. Pembeli cukup memakai akun Google dan aplikasi pembayaran yang mendukung QRIS.",
+        ],
+      },
+      stack: [
+        { name: "CodeIgniter 3", why: "Backend, alur transaksi, dan penerbitan tiket." },
+        { name: "MySQL", why: "Menyimpan data event, tiket, dan transaksi." },
+        { name: "QRISLY (QRIS)", why: "Pembayaran QRIS yang bisa dibayar dari hampir semua e-wallet dan mobile banking." },
+        { name: "Google OAuth 2.0", why: "Login cepat dengan akun Google, tanpa perlu membuat dan mengingat password baru." },
+        { name: "Google SMTP", why: "Mengirim e-ticket dan konfirmasi pembayaran ke email pembeli." },
+        { name: "Docker", why: "Environment development dan production yang konsisten." },
+      ],
+    },
+    {
       slug: "vehicle-tracking-system",
       name: "Vehicle Tracking System",
       summary:
